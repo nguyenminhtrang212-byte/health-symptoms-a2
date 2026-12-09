@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cooking Vlog: Tomato and Egg Stir-fry</title>
+<style>
+  :root { --bg:#f6f7f2; --card:#fff; --ink:#1f2a1f; --mut:#5d695f; --g:#2e7d32; --lg:#e8f3e8; --o:#b26a00; --lo:#fff1dc; --r:#c62828; --lr:#fdeaea; --line:#dfe5da; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14201a; --card:#1d2d24; --ink:#eaf2ea; --mut:#a9b8ac; --g:#7bd17f; --lg:#24382b; --o:#f0b45a; --lo:#3a2f1c; --r:#ff8a80; --lr:#3b2323; --line:#33463a; } }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  .wrap { max-width:560px; margin:0 auto; padding:10px 14px calc(96px + env(safe-area-inset-bottom)); }
+  .top { position:sticky; top:0; background:var(--bg); padding:8px 0 6px; z-index:5; }
+  .top h1 { font-size:1rem; margin:0 0 4px; color:var(--mut); font-weight:600; }
+  .pbar { height:8px; background:var(--line); border-radius:99px; overflow:hidden; }
+  .pbar i { display:block; height:100%; width:0; background:var(--g); transition:width .3s; }
+  .ptxt { font-size:.8rem; color:var(--mut); margin-top:3px; display:flex; justify-content:space-between; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-top:10px; }
+  .tag { display:inline-block; font-size:.78rem; background:var(--lg); color:var(--g); border-radius:99px; padding:2px 10px; font-weight:700; }
+  .big { font-size:2rem; font-weight:800; line-height:1.2; margin:10px 0 2px; }
+  .ipa { color:var(--mut); font-size:1.05rem; }
+  .vi { color:var(--mut); font-size:.92rem; }
+  .meaning { font-size:1.2rem; margin:8px 0; font-weight:600; }
+  .ex { background:var(--lg); border-radius:12px; padding:10px 12px; margin:10px 0; font-style:italic; }
+  .ex b { color:var(--g); }
+  .tip { background:var(--lo); border-radius:12px; padding:10px 12px; margin:10px 0; font-size:.92rem; }
+  input[type=text], textarea { width:100%; font:inherit; font-size:1.05rem; padding:12px; border:2px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); }
+  textarea { min-height:84px; resize:vertical; }
+  input:focus, textarea:focus { outline:none; border-color:var(--g); }
+  button { font:inherit; cursor:pointer; }
+  .primary { background:var(--g); color:#fff; border:0; padding:13px 22px; border-radius:14px; font-weight:700; font-size:1rem; }
+  .primary:disabled { opacity:.4; cursor:default; }
+  .ghost { background:transparent; border:2px solid var(--line); color:var(--ink); padding:11px 16px; border-radius:14px; font-size:.95rem; }
+  .play { display:flex; gap:10px; margin:12px 0; flex-wrap:wrap; }
+  .nav { position:fixed; left:0; right:0; bottom:0; background:var(--bg); border-top:1px solid var(--line); padding:10px 14px calc(10px + env(safe-area-inset-bottom)); z-index:6; }
+  .nav .in { max-width:560px; margin:0 auto; display:flex; gap:10px; justify-content:space-between; align-items:center; }
+  .nav .primary { flex:1; }
+  .fb { margin-top:12px; padding:12px; border-radius:12px; font-size:.95rem; }
+  .fb.ok { background:var(--lg); color:var(--g); } .fb.no { background:var(--lr); color:var(--r); }
+  .diff { font-size:1.1rem; line-height:2; margin-top:8px; color:var(--ink); }
+  .diff .bad { color:var(--r); text-decoration:underline wavy; font-weight:700; }
+  .diff .gap { display:inline-block; min-width:2.4em; border-bottom:3px solid var(--o); color:var(--o); text-align:center; font-weight:700; margin:0 2px; }
+  .script { font-size:1.05rem; line-height:1.8; }
+  .rec { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+  .rec.live button.r { background:var(--r); color:#fff; border-color:var(--r); }
+  .done { color:var(--g); font-weight:700; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; padding:20px; z-index:20; }
+  .modal .box { background:var(--card); border-radius:14px; padding:18px; max-width:420px; width:100%; }
+  .hidden, .modal.hidden { display:none !important; }
+  .row { display:flex; justify-content:flex-end; margin-top:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>Cooking Vlog: Tomato and Egg Stir-fry · khoảng 20 phút</h1><div class="pbar"><i id="pbar"></i></div><div class="ptxt"><span id="ptxt"></span><span id="part"></span></div></div>
+  <div id="main"></div>
+</div>
+<div class="nav"><div class="in"><button class="ghost" id="back">◀</button><button class="primary" id="next">Tiếp ▶</button></div></div>
+<div class="modal hidden" id="modal"><div class="box"><p id="mtxt"></p><div class="row"><button class="primary" id="mok">Đã hiểu</button></div></div></div>
+
+<script>
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwHIIHnQWgc7rSRzIV8EeX0Y7PobNi8_Kbl9ybE47lxbTn_Z5ecoRcDctajXzLGYIk/exec";
+var LESSON = "Vlog - Tomato and Egg Stir-fry", KEY = "food-vlog-tomato-egg-v1";
+
+/* Từ vựng: mỗi mục có 1 trang học và 1 trang dịch */
+var VOC = [
+ {w:"heat", ipa:"/hiːt/", pos:"động từ", vi:"làm nóng, đun nóng", ex:"Then <b>heat</b> the oil in a pan.", tip:"", q:"làm nóng dầu trong chảo", a:["heat the oil in a pan","heat oil in a pan","heat up the oil in a pan"]},
+ {w:"need", ipa:"/niːd/", pos:"động từ", vi:"cần", ex:"You <b>need</b> three eggs, two tomatoes...", tip:"Dùng <i>need + danh từ</i>: <i>You need three eggs.</i> Số lượng đứng trước danh từ đếm được.", q:"cần 3 trái trứng, 2 quả cà chua", a:["you need three eggs and two tomatoes","you need three eggs two tomatoes","need three eggs and two tomatoes","need three eggs two tomatoes","i need three eggs and two tomatoes","we need three eggs and two tomatoes"]},
+ {w:"a pinch of", ipa:"/ə ˈpɪntʃ əv/", pos:"lượng từ", vi:"một nhúm, một chút (rất ít)", ex:"...a <b>pinch of</b> sugar and two tablespoons of oil.", tip:"<i>a pinch of</i> là lượng rất nhỏ, lấy bằng hai đầu ngón tay. Dùng với muối, đường, tiêu: <i>a pinch of salt</i>.", q:"một chút/nhúm đường", a:["a pinch of sugar"]},
+ {w:"a little", ipa:"/ə ˈlɪtl/", pos:"lượng từ", vi:"một ít", ex:"You need ... <b>a little</b> salt...", tip:"Chú ý: <i>a little</i> = một ít (đi với danh từ không đếm được: a little salt, a little sugar). Khác với <i>little</i> (không có a) = nhỏ, hoặc rất ít, gần như không có.", q:"một ít muối", a:["a little salt"]},
+ {w:"cut sth into small pieces", ipa:"/kʌt ˈɪntə smɔːl ˈpiːsɪz/", pos:"cấu trúc", vi:"cắt cái gì thành những miếng nhỏ", ex:"Wash the tomatoes and <b>cut them into small pieces</b>.", tip:"Cấu trúc: <i>cut + vật + into + kết quả</i>. Vật đã nhắc rồi thì dùng <i>them / it</i>.", q:"cắt cà chua thành những miếng nhỏ", a:["cut the tomatoes into small pieces","cut tomatoes into small pieces"]},
+ {w:"for + khoảng thời gian", ipa:"/fɔː(r)/", pos:"giới từ", vi:"trong (bao lâu)", ex:"Fry the eggs gently <b>for one minute</b>.", tip:"<i>for + khoảng thời gian</i> trả lời cho câu hỏi <i>How long?</i>: for one minute, for ten minutes, for two hours.", q:"trong vòng 1 phút", a:["for one minute","for a minute"]},
+ {w:"fry sth until ...", ipa:"/fraɪ/ ... /ənˈtɪl/", pos:"cấu trúc", vi:"chiên cái gì cho đến khi ...", ex:"Fry the tomatoes <b>until</b> they are soft.", tip:"<i>until + mệnh đề</i>: sau until cần có chủ ngữ và động từ (<i>until they are soft</i>).", q:"chiên cho tới khi cà chua mềm lại", a:["fry the tomatoes until they are soft","fry tomatoes until they are soft","fry the tomatoes until soft","fry the tomatoes until they become soft","fry the tomatoes until they get soft"]},
+ {w:"stir", ipa:"/stɜː(r)/", pos:"động từ", vi:"khuấy, đảo", ex:"Add a little sugar and <b>stir</b> well.", tip:"<i>well</i> (kỹ, đều) đứng sau động từ: <i>stir well</i>.", q:"khuấy đều", a:["stir well","stir it well"]},
+ {w:"too", ipa:"/tuː/", pos:"trạng từ", vi:"quá (đến mức khó chịu hoặc không ổn)", ex:"The tomatoes won't be <b>too</b> sour.", tip:"<i>too + tính từ</i> = quá mức, gây khó chịu hoặc khó làm (<i>too sour</i> = chua quá). Khác <i>very</i>: very sour là rất chua nhưng vẫn ăn được.", q:"quá chua", a:["too sour","it is too sour","they are too sour","the tomatoes are too sour"]},
+ {w:"serve", ipa:"/sɜːv/", pos:"động từ", vi:"dọn món ra, phục vụ", ex:"<b>Serve</b> it hot with rice.", tip:"<i>serve it hot</i>: hot là tính từ chỉ trạng thái của món ăn. <i>with rice</i> = ăn kèm với cơm.", q:"ăn nó khi nóng và với cơm", a:["serve it hot with rice","serve it hot and with rice","serve it while it is hot with rice","serve it when it is hot with rice","serve them hot with rice"]}
+];
+
+/* Nghe và chép: từng câu */
+var SENT = [
+ "Hi everyone, welcome to my kitchen!",
+ "Today I'm going to show you how to make tomato and egg stir-fry.",
+ "It's quick, cheap and delicious.",
+ "You need three eggs, two tomatoes, a little salt, a pinch of sugar and two tablespoons of oil.",
+ "First, wash the tomatoes and cut them into small pieces.",
+ "Next, beat the eggs in a bowl with a pinch of salt.",
+ "Then heat the oil in a pan and fry the eggs gently for one minute.",
+ "After that, take the eggs out and fry the tomatoes until they are soft.",
+ "Finally, put the eggs back, add a little sugar and stir well.",
+ "Here's my secret tip: if you add a pinch of sugar, the tomatoes won't be too sour.",
+ "Serve it hot with rice.",
+ "Thanks for watching, and don't forget to try it at home!"
+];
+/* Đọc và ghi âm: 3 đoạn */
+var PARTS = [
+ {t:"Đoạn 1: Mở đầu và nguyên liệu", s:[0,1,2,3]},
+ {t:"Đoạn 2: Các bước làm", s:[4,5,6,7,8]},
+ {t:"Đoạn 3: Bí quyết và kết thúc", s:[9,10,11]}
+];
+
+/* Danh sách trang */
+var PAGES = [{k:"intro"}];
+VOC.forEach(function(v,i){ PAGES.push({k:"learn", i:i}); PAGES.push({k:"tr", i:i}); });
+SENT.forEach(function(s,i){ PAGES.push({k:"dict", i:i}); });
+PAGES.push({k:"recintro"});
+PARTS.forEach(function(p,i){ PAGES.push({k:"rec", i:i}); });
+PAGES.push({k:"submit"});
+var PARTNAME = {intro:"Bắt đầu", learn:"Học từ", tr:"Dịch", dict:"Nghe và chép", recintro:"Ghi âm", rec:"Ghi âm", submit:"Nộp bài"};
+
+var S = {name:"", p:0, trDone:{}, trFirst:{}, dcDone:{}, dcFirst:{}, sent:{}, submitted:false};
+var BLOBS = {}, RECS = {}, TRIES = {};
+function $(id){ return document.getElementById(id); }
+function load(){ try { var j = JSON.parse(localStorage.getItem(KEY)||"null"); if (j) for (var k in j) S[k] = j[k]; } catch(e){} }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function alertBox(t){ $("mtxt").innerHTML = t; $("modal").classList.remove("hidden"); }
+$("mok").onclick = function(){ $("modal").classList.add("hidden"); };
+function say(t, slow){ try { var u = new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,"")); u.lang = "en-GB"; u.rate = slow ? .55 : .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch(e){} }
+
+/* chuẩn hóa và so sánh */
+var NUM = {"0":"zero","1":"one","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven","8":"eight","9":"nine","10":"ten","11":"eleven","12":"twelve"};
+var CON = [[/\bi'm\b/g,"i am"],[/\bit's\b/g,"it is"],[/\bhere's\b/g,"here is"],[/\bthey're\b/g,"they are"],[/\bwon't\b/g,"will not"],[/\bdon't\b/g,"do not"],[/\bthat's\b/g,"that is"]];
+function norm(s){
+  s = String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/-/g," ");
+  CON.forEach(function(c){ s = s.replace(c[0], c[1]); });
+  s = s.replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim();
+  return s ? s.split(" ").map(function(w){ return NUM[w] || w; }) : [];
+}
+function alignDiff(u, t){ /* LCS: trả về các phần để hiển thị mà không lộ từ đúng */
+  var n = u.length, m = t.length, d = [], i, j;
+  for (i=0;i<=n;i++){ d[i]=[]; for (j=0;j<=m;j++) d[i][j]=0; }
+  for (i=n-1;i>=0;i--) for (j=m-1;j>=0;j--) d[i][j] = u[i]===t[j] ? d[i+1][j+1]+1 : Math.max(d[i+1][j], d[i][j+1]);
+  var out = [], bad = 0, miss = 0; i = 0; j = 0;
+  while (i<n || j<m) {
+    if (i<n && j<m && u[i]===t[j]) { out.push({t:"ok", w:u[i]}); i++; j++; }
+    else if (i<n && j<m && d[i+1][j+1] >= d[i+1][j] && d[i+1][j+1] >= d[i][j+1]) { out.push({t:"bad", w:u[i]}); bad++; i++; j++; } /* thay từ sai */
+    else if (j<m && (i>=n || d[i][j+1] >= d[i+1][j])) { out.push({t:"gap"}); miss++; j++; } /* thiếu */
+    else { out.push({t:"bad", w:u[i]}); bad++; i++; }
+  }
+  return {parts:out, bad:bad, miss:miss};
+}
+function best(user, targets){
+  var u = norm(user), bestD = null;
+  for (var k=0;k<targets.length;k++){ var t = norm(targets[k]), r = alignDiff(u, t); r.ok = (r.bad===0 && r.miss===0); if (r.ok) return r; if (!bestD || (r.bad+r.miss) < (bestD.bad+bestD.miss)) bestD = r; }
+  return bestD;
+}
+function diffHTML(r){
+  return '<div class="diff">' + r.parts.map(function(p){ return p.t==="ok" ? esc(p.w) : p.t==="bad" ? '<span class="bad">'+esc(p.w)+'</span>' : '<span class="gap">?</span>'; }).join(" ") + '</div>' +
+    '<div class="vi" style="margin-top:6px">'+(r.bad?('Từ <span style="color:var(--r)">đỏ gạch</span> là chỗ sai ('+r.bad+'). '):"")+(r.miss?('Dấu <span style="color:var(--o)">?</span> là chỗ còn thiếu từ ('+r.miss+').'):"")+'</div>';
+}
+
+/* điều hướng */
+function curPage(){ return PAGES[S.p]; }
+function canGo(){ var p = curPage(); if (p.k==="tr") return !!S.trDone[p.i]; if (p.k==="dict") return !!S.dcDone[p.i]; if (p.k==="rec") return !!S.sent[p.i]; if (p.k==="intro") return !!($("name") && $("name").value.trim()); return true; }
+function go(d){
+  if (d>0 && !canGo()) { var p = curPage(); alertBox(p.k==="intro" ? "Em hãy nhập tên trước nhé." : p.k==="rec" ? "Em cần ghi âm và bấm Gửi cho cô trước khi sang trang tiếp." : "Em cần làm đúng câu này trước khi sang trang tiếp."); return; }
+  var n = S.p + d; if (n<0 || n>=PAGES.length) return; S.p = n; save(); render(); window.scrollTo(0,0);
+}
+$("back").onclick = function(){ go(-1); }; $("next").onclick = function(){ go(1); };
+function head(){
+  $("pbar").style.width = Math.round(S.p/(PAGES.length-1)*100)+"%";
+  $("ptxt").textContent = "Trang " + (S.p+1) + "/" + PAGES.length; $("part").textContent = PARTNAME[curPage().k];
+  $("back").disabled = S.p===0; $("next").style.display = S.p===PAGES.length-1 ? "none" : "";
+}
+function render(){ document.onkeydown = null; head(); var p = curPage(); ({intro:rIntro, learn:rLearn, tr:rTr, dict:rDict, recintro:rRecIntro, rec:rRec, submit:rSubmit})[p.k](p); }
+
+/* các trang */
+function rIntro(){
+  $("main").innerHTML = '<div class="card"><span class="tag">Cooking Vlog</span><div class="big">Tomato and Egg Stir-fry</div><p>Bài học khoảng 20 phút, học được ngay trên điện thoại. Em sẽ học từ và cấu trúc trong bài nói, dịch câu, nghe và chép lại từng câu, rồi ghi âm đọc bài như một vlog nấu ăn.</p>'+
+   '<div class="tip"><b>Lộ trình:</b> 10 từ và cấu trúc (mỗi từ có trang học và trang dịch) → 12 câu nghe và chép → đọc và ghi âm 3 đoạn → nộp bài.</div><label class="vi">Tên em (bắt buộc)</label><input type="text" id="name" placeholder="Nguyễn Văn A" value="'+esc(S.name)+'"></div>';
+  $("name").oninput = function(){ S.name = this.value; save(); };
+}
+function rLearn(p){
+  var v = VOC[p.i];
+  $("main").innerHTML = '<div class="card"><span class="tag">Từ '+(p.i+1)+'/'+VOC.length+' · '+esc(v.pos)+'</span><div class="big">'+esc(v.w)+'</div><div class="ipa">'+esc(v.ipa)+'</div><div class="meaning">'+esc(v.vi)+'</div>'+
+   '<div class="play"><button class="primary" id="p1">🔊 Nghe từ</button><button class="ghost" id="p2">🔊 Nghe câu</button></div><div class="ex">'+v.ex+'</div>'+(v.tip?'<div class="tip">'+v.tip+'</div>':"")+'</div>';
+  $("p1").onclick = function(){ say(v.w.replace(/ sth/g," something").replace(/ \+ khoảng thời gian/,"").replace(/\.\.\./g,"")); }; $("p2").onclick = function(){ say(v.ex); };
+}
+function rTr(p){
+  var v = VOC[p.i], done = !!S.trDone[p.i];
+  $("main").innerHTML = '<div class="card"><span class="tag">Dịch '+(p.i+1)+'/'+VOC.length+'</span><p class="vi">Dịch sang tiếng Anh, dùng từ vừa học: <b>'+esc(v.w)+'</b></p><div class="meaning">“'+esc(v.q)+'”</div><textarea id="ans" autocapitalize="none" spellcheck="false" placeholder="Gõ câu tiếng Anh..."></textarea><div class="play"><button class="primary" id="chk">Kiểm tra</button></div><div id="fb"></div></div>';
+  var a = $("ans"); if (!done) a.focus();
+  if (done) { a.value = v.a[0]; a.disabled = true; $("fb").className = "fb ok"; $("fb").textContent = "✅ Đã đúng. Bấm Tiếp để sang trang sau."; $("chk").classList.add("hidden"); return; }
+  function check(){
+    var val = a.value.trim(); if (!val) return;
+    var r = best(val, v.a), fb = $("fb");
+    if (r.ok) { S.trDone[p.i] = true; if (S.trFirst[p.i] === undefined) S.trFirst[p.i] = !TRIES["t"+p.i]; save(); fb.className = "fb ok"; fb.innerHTML = "✅ Đúng rồi! <b>"+esc(v.a[0])+"</b>"; say(v.a[0]); a.disabled = true; $("chk").classList.add("hidden"); }
+    else { TRIES["t"+p.i] = (TRIES["t"+p.i]||0)+1; if (S.trFirst[p.i] === undefined) S.trFirst[p.i] = false; save(); fb.className = "fb no"; fb.innerHTML = "Chưa đúng, em xem chỗ sai rồi sửa lại nhé." + diffHTML(r); }
+  }
+  $("chk").onclick = check; a.onkeydown = function(e){ if (e.key==="Enter" && !e.shiftKey) { e.preventDefault(); check(); } };
+}
+function rDict(p){
+  var s = SENT[p.i], done = !!S.dcDone[p.i];
+  $("main").innerHTML = '<div class="card"><span class="tag">Nghe và chép '+(p.i+1)+'/'+SENT.length+'</span><p class="vi">Nghe câu rồi gõ lại. Nhấn Enter để kiểm tra, đúng rồi thì nhấn Enter lần nữa để sang câu tiếp.</p>'+
+   '<div class="play"><button class="primary" id="p1">🔊 Nghe</button><button class="ghost" id="p2">🐢 Nghe chậm</button></div><textarea id="ans" autocapitalize="none" spellcheck="false" placeholder="Gõ câu em nghe được..."></textarea><div id="fb"></div><div class="play"><button class="ghost hidden" id="rev">Xem đáp án</button></div></div>';
+  $("p1").onclick = function(){ say(s); }; $("p2").onclick = function(){ say(s, true); };
+  var a = $("ans");
+  if (done) { a.value = s; a.disabled = true; $("fb").className = "fb ok"; $("fb").textContent = "✅ Đã đúng. Nhấn Tiếp để sang câu sau."; return; }
+  a.focus(); setTimeout(function(){ say(s); }, 300);
+  function check(){
+    var val = a.value.trim(); if (!val) return;
+    var r = best(val, [s]), fb = $("fb");
+    if (r.ok) { S.dcDone[p.i] = true; if (S.dcFirst[p.i] === undefined) S.dcFirst[p.i] = !TRIES["d"+p.i]; save(); fb.className = "fb ok"; fb.innerHTML = "✅ Đúng! " + esc(s) + '<div class="vi">Nhấn Enter hoặc nút Tiếp để sang câu sau.</div>'; a.disabled = true; a.dataset.ok = "1"; }
+    else { TRIES["d"+p.i] = (TRIES["d"+p.i]||0)+1; if (S.dcFirst[p.i] === undefined) S.dcFirst[p.i] = false; save(); fb.className = "fb no"; fb.innerHTML = "Chưa đúng, em nghe lại và sửa chỗ sai nhé." + diffHTML(r); if (TRIES["d"+p.i] >= 3) $("rev").classList.remove("hidden"); }
+  }
+  $("rev").onclick = function(){ alertBox("Đáp án: <b>"+esc(s)+"</b><br>Em gõ lại câu này để nhớ nhé."); S.dcFirst[p.i] = false; save(); };
+  a.onkeydown = function(e){ if (e.key==="Enter" && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); if (S.dcDone[p.i]) go(1); else check(); } };
+  document.onkeydown = function(e){ if (e.key==="Enter" && S.dcDone[p.i] && document.activeElement !== a) go(1); };
+}
+function rRecIntro(){
+  $("main").innerHTML = '<div class="card"><span class="tag">Đọc và ghi âm</span><div class="big" style="font-size:1.4rem">Bây giờ em là vlogger!</div><p>Em sẽ đọc bài nói như đang quay vlog nấu ăn, chia thành 3 đoạn. Mỗi đoạn: nghe mẫu, đọc to và ghi âm, nghe lại rồi gửi cho cô.</p><div class="tip"><b>Mẹo vlog:</b> nói chậm, tươi cười, nhấn mạnh các từ nối <i>First, Next, Then, After that, Finally</i>, và nghỉ một chút sau mỗi dấu phẩy.</div></div>';
+}
+function rRec(p){
+  var part = PARTS[p.i], txt = part.s.map(function(i){ return SENT[i]; }).join(" ");
+  $("main").innerHTML = '<div class="card"><span class="tag">'+esc(part.t)+'</span><p class="script">'+esc(txt)+'</p><div class="play"><button class="ghost" id="mod">🔊 Nghe mẫu</button></div>'+
+   '<div class="rec" id="rec"><button class="ghost r" id="rb">🎙 Ghi âm</button><audio controls class="hidden" id="au"></audio><button class="primary hidden" id="snd">📤 Gửi cho cô</button></div><div id="st" class="vi" style="margin-top:8px">'+(S.sent[p.i]?'<span class="done">✅ Đã gửi</span>':'')+'</div></div>';
+  $("mod").onclick = function(){ say(txt); };
+  $("rb").onclick = function(){ toggleRec(p.i); };
+  $("snd").onclick = function(){ sendAudio(p.i, txt); };
+  if (BLOBS[p.i]) { $("au").src = URL.createObjectURL(BLOBS[p.i]); $("au").classList.remove("hidden"); $("snd").classList.remove("hidden"); }
+}
+function toggleRec(i){
+  if (!S.name.trim()) { alertBox("Em cần nhập tên ở trang đầu trước khi ghi âm."); return; }
+  var btn = $("rb"), box = $("rec");
+  if (RECS[i] && RECS[i].state === "recording") { RECS[i].stop(); return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder) { alertBox("Trình duyệt này không ghi âm được. Em hãy mở bằng Chrome hoặc Safari."); return; }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    var chunks = [], r = new MediaRecorder(stream); RECS[i] = r;
+    r.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
+    r.onstop = function(){ stream.getTracks().forEach(function(t){ t.stop(); }); BLOBS[i] = new Blob(chunks, {type: r.mimeType || "audio/webm"}); $("au").src = URL.createObjectURL(BLOBS[i]); $("au").classList.remove("hidden"); $("snd").classList.remove("hidden"); box.classList.remove("live"); btn.textContent = "🎙 Ghi lại"; S.sent[i] = false; save(); $("st").textContent = "Nghe lại, rồi bấm Gửi nhé."; };
+    r.start(); box.classList.add("live"); btn.textContent = "⏹ Dừng";
+  }).catch(function(){ alertBox("Em cần bấm Cho phép micro trên trình duyệt để ghi âm."); });
+}
+function blobToB64(b){ return new Promise(function(res, rej){ var f = new FileReader(); f.onload = function(){ res(String(f.result).split(",")[1]); }; f.onerror = rej; f.readAsDataURL(b); }); }
+function post(o){ return fetch(SCRIPT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(o)}).then(function(r){ return r.json(); }).then(function(j){ if (!j.ok) throw new Error(j.error||"error"); return j; }); }
+function sendAudio(i, txt){
+  if (!BLOBS[i]) return; var btn = $("snd"); btn.disabled = true; $("st").textContent = "Đang gửi...";
+  var mime = BLOBS[i].type || "audio/webm", ext = /mp4|aac/.test(mime) ? "m4a" : /ogg/.test(mime) ? "ogg" : "webm";
+  blobToB64(BLOBS[i]).then(function(b64){ return post({type:"audio", name:S.name.trim(), lesson:LESSON, file:"Vlog_0"+(i+1)+"."+ext, audio:b64, mime:mime, label:PARTS[i].t, target:txt, transcript:""}); })
+   .then(function(){ S.sent[i] = true; save(); $("st").innerHTML = '<span class="done">✅ Đã gửi. Bấm Tiếp để sang trang sau.</span>'; btn.disabled = false; })
+   .catch(function(){ btn.disabled = false; $("st").textContent = "Chưa gửi được, em kiểm tra mạng rồi bấm Gửi lại."; });
+}
+function cnt(o){ var a = 0, b = 0; for (var k in o) { b++; if (o[k]) a++; } return a; }
+function rSubmit(){
+  $("main").innerHTML = '<div class="card"><span class="tag">Nộp bài</span><div class="big" style="font-size:1.4rem">Em đã hoàn thành!</div><p>Dịch đúng ngay lần đầu: <b>'+cnt(S.trFirst)+'/'+VOC.length+'</b><br>Nghe và chép đúng ngay lần đầu: <b>'+cnt(S.dcFirst)+'/'+SENT.length+'</b><br>Đã gửi <b>'+cnt(S.sent)+'/'+PARTS.length+'</b> bản ghi âm.</p><div class="play"><button class="primary" id="sub">Nộp bài cho cô</button></div></div>';
+  if (S.submitted) { $("sub").textContent = "Đã nộp ✅"; $("sub").disabled = true; }
+  $("sub").onclick = function(){
+    var allSent = cnt(S.sent) === PARTS.length;
+    if (!S.name.trim()) { alertBox("Em cần nhập tên ở trang đầu."); return; }
+    if (!allSent) { alertBox("Em cần gửi đủ 3 bản ghi âm trước khi nộp."); return; }
+    var b = $("sub"); b.disabled = true; b.textContent = "Đang gửi...";
+    var details = [];
+    VOC.forEach(function(v,i){ if (!S.trFirst[i]) details.push({part:"Dịch", question:v.q, answer:"sai ngay lần đầu", correct:v.a[0], result:"cần ôn"}); });
+    SENT.forEach(function(s,i){ if (!S.dcFirst[i]) details.push({part:"Nghe và chép", question:"Câu "+(i+1), answer:"sai ngay lần đầu", correct:s, result:"cần ôn"}); });
+    details.push({part:"Tổng kết", question:"Số câu đúng ngay lần đầu", answer:"Dịch "+cnt(S.trFirst)+"/"+VOC.length+" · Chép "+cnt(S.dcFirst)+"/"+SENT.length, correct:"", result:""});
+    post({type:"submit", name:S.name.trim(), lesson:LESSON, summary:{vocab:"Dịch "+cnt(S.trFirst)+"/"+VOC.length, gram:"", ctx:"Nghe chép "+cnt(S.dcFirst)+"/"+SENT.length, rec:"Đã gửi 3 bản ghi âm", para:"", feedback:""}, details:details})
+     .then(function(){ S.submitted = true; save(); b.textContent = "Đã nộp ✅"; alertBox("Em đã nộp bài thành công! Cô sẽ nghe và nhận xét."); })
+     .catch(function(){ b.disabled = false; b.textContent = "Nộp bài cho cô"; alertBox("Chưa nộp được. Em kiểm tra mạng rồi bấm lại nhé."); });
+  };
+}
+
+load();
+if (S.p >= PAGES.length) S.p = 0;
+render();
+</script>
+</body>
+</html>
