@@ -64,16 +64,16 @@ var LESSON = "Vlog - Tomato and Egg Stir-fry", KEY = "food-vlog-tomato-egg-v1";
 
 /* Từ vựng: mỗi mục có 1 trang học và 1 trang dịch */
 var VOC = [
- {w:"heat", ipa:"/hiːt/", pos:"động từ", vi:"làm nóng, đun nóng", ex:"Then <b>heat</b> the oil in a pan.", tip:"", q:"làm nóng dầu trong chảo", a:["heat the oil in a pan","heat oil in a pan","heat up the oil in a pan"]},
- {w:"need", ipa:"/niːd/", pos:"động từ", vi:"cần", ex:"You <b>need</b> three eggs, two tomatoes...", tip:"Dùng <i>need + danh từ</i>: <i>You need three eggs.</i> Số lượng đứng trước danh từ đếm được.", q:"cần 3 trái trứng, 2 quả cà chua", a:["you need three eggs and two tomatoes","you need three eggs two tomatoes","need three eggs and two tomatoes","need three eggs two tomatoes","i need three eggs and two tomatoes","we need three eggs and two tomatoes"]},
- {w:"a pinch of", ipa:"/ə ˈpɪntʃ əv/", pos:"lượng từ", vi:"một nhúm, một chút (rất ít)", ex:"...a <b>pinch of</b> sugar and two tablespoons of oil.", tip:"<i>a pinch of</i> là lượng rất nhỏ, lấy bằng hai đầu ngón tay. Dùng với muối, đường, tiêu: <i>a pinch of salt</i>.", q:"một chút/nhúm đường", a:["a pinch of sugar"]},
- {w:"a little", ipa:"/ə ˈlɪtl/", pos:"lượng từ", vi:"một ít", ex:"You need ... <b>a little</b> salt...", tip:"Chú ý: <i>a little</i> = một ít (đi với danh từ không đếm được: a little salt, a little sugar). Khác với <i>little</i> (không có a) = nhỏ, hoặc rất ít, gần như không có.", q:"một ít muối", a:["a little salt"]},
- {w:"cut sth into small pieces", ipa:"/kʌt ˈɪntə smɔːl ˈpiːsɪz/", pos:"cấu trúc", vi:"cắt cái gì thành những miếng nhỏ", ex:"Wash the tomatoes and <b>cut them into small pieces</b>.", tip:"Cấu trúc: <i>cut + vật + into + kết quả</i>. Vật đã nhắc rồi thì dùng <i>them / it</i>.", q:"cắt cà chua thành những miếng nhỏ", a:["cut the tomatoes into small pieces","cut tomatoes into small pieces"]},
- {w:"for + khoảng thời gian", ipa:"/fɔː(r)/", pos:"giới từ", vi:"trong (bao lâu)", ex:"Fry the eggs gently <b>for one minute</b>.", tip:"<i>for + khoảng thời gian</i> trả lời cho câu hỏi <i>How long?</i>: for one minute, for ten minutes, for two hours.", q:"trong vòng 1 phút", a:["for one minute","for a minute"]},
- {w:"fry sth until ...", ipa:"/fraɪ/ ... /ənˈtɪl/", pos:"cấu trúc", vi:"chiên cái gì cho đến khi ...", ex:"Fry the tomatoes <b>until</b> they are soft.", tip:"<i>until + mệnh đề</i>: sau until cần có chủ ngữ và động từ (<i>until they are soft</i>).", q:"chiên cho tới khi cà chua mềm lại", a:["fry the tomatoes until they are soft","fry tomatoes until they are soft","fry the tomatoes until soft","fry the tomatoes until they become soft","fry the tomatoes until they get soft"]},
- {w:"stir", ipa:"/stɜː(r)/", pos:"động từ", vi:"khuấy, đảo", ex:"Add a little sugar and <b>stir</b> well.", tip:"<i>well</i> (kỹ, đều) đứng sau động từ: <i>stir well</i>.", q:"khuấy đều", a:["stir well","stir it well"]},
- {w:"too", ipa:"/tuː/", pos:"trạng từ", vi:"quá (đến mức khó chịu hoặc không ổn)", ex:"The tomatoes won't be <b>too</b> sour.", tip:"<i>too + tính từ</i> = quá mức, gây khó chịu hoặc khó làm (<i>too sour</i> = chua quá). Khác <i>very</i>: very sour là rất chua nhưng vẫn ăn được.", q:"quá chua", a:["too sour","it is too sour","they are too sour","the tomatoes are too sour"]},
- {w:"serve", ipa:"/sɜːv/", pos:"động từ", vi:"dọn món ra, phục vụ", ex:"<b>Serve</b> it hot with rice.", tip:"<i>serve it hot</i>: hot là tính từ chỉ trạng thái của món ăn. <i>with rice</i> = ăn kèm với cơm.", q:"ăn nó khi nóng và với cơm", a:["serve it hot with rice","serve it hot and with rice","serve it while it is hot with rice","serve it when it is hot with rice","serve them hot with rice"]}
+ {w:"heat", sp:"heat", ipa:"/hiːt/", pos:"động từ", vi:"làm nóng, đun nóng", ex:"Then <b>heat</b> the oil in a pan.", tip:"", q:"làm nóng dầu trong chảo", a:["heat the oil in a pan","heat oil in a pan","heat up the oil in a pan"]},
+ {w:"need", sp:"need", ipa:"/niːd/", pos:"động từ", vi:"cần", ex:"You <b>need</b> three eggs, two tomatoes...", tip:"Dùng <i>need + danh từ</i>: <i>You need three eggs.</i> Số lượng đứng trước danh từ đếm được.", q:"cần 3 trái trứng, 2 quả cà chua", a:["you need three eggs and two tomatoes","you need three eggs two tomatoes","need three eggs and two tomatoes","need three eggs two tomatoes","i need three eggs and two tomatoes","we need three eggs and two tomatoes"]},
+ {w:"a pinch of", sp:"a pinch of", ipa:"/ə ˈpɪntʃ əv/", pos:"lượng từ", vi:"một nhúm, một chút (rất ít)", ex:"...a <b>pinch of</b> sugar and two tablespoons of oil.", tip:"<i>a pinch of</i> là lượng rất nhỏ, lấy bằng hai đầu ngón tay. Dùng với muối, đường, tiêu: <i>a pinch of salt</i>.", q:"một chút/nhúm đường", a:["a pinch of sugar"]},
+ {w:"a little", sp:"a little", ipa:"/ə ˈlɪtl/", pos:"lượng từ", vi:"một ít", ex:"You need ... <b>a little</b> salt...", tip:"Chú ý: <i>a little</i> = một ít (đi với danh từ không đếm được: a little salt, a little sugar). Khác với <i>little</i> (không có a) = nhỏ, hoặc rất ít, gần như không có.", q:"một ít muối", a:["a little salt"]},
+ {w:"cut sth into small pieces", sp:"cut something into small pieces", ipa:"/kʌt ˈɪntə smɔːl ˈpiːsɪz/", pos:"cấu trúc", vi:"cắt cái gì thành những miếng nhỏ", ex:"Wash the tomatoes and <b>cut them into small pieces</b>.", tip:"Cấu trúc: <i>cut + vật + into + kết quả</i>. Vật đã nhắc rồi thì dùng <i>them / it</i>.", q:"cắt cà chua thành những miếng nhỏ", a:["cut the tomatoes into small pieces","cut tomatoes into small pieces"]},
+ {w:"for + khoảng thời gian", sp:"for", ipa:"/fɔː(r)/", pos:"giới từ", vi:"trong (bao lâu)", ex:"Fry the eggs gently <b>for one minute</b>.", tip:"<i>for + khoảng thời gian</i> trả lời cho câu hỏi <i>How long?</i>: for one minute, for ten minutes, for two hours.", q:"trong vòng 1 phút", a:["for one minute","for a minute"]},
+ {w:"fry sth until ...", sp:"fry something until", ipa:"/fraɪ/ ... /ənˈtɪl/", pos:"cấu trúc", vi:"chiên cái gì cho đến khi ...", ex:"Fry the tomatoes <b>until</b> they are soft.", tip:"<i>until + mệnh đề</i>: sau until cần có chủ ngữ và động từ (<i>until they are soft</i>).", q:"chiên cho tới khi cà chua mềm lại", a:["fry the tomatoes until they are soft","fry tomatoes until they are soft","fry the tomatoes until soft","fry the tomatoes until they become soft","fry the tomatoes until they get soft"]},
+ {w:"stir", sp:"stir", ipa:"/stɜː(r)/", pos:"động từ", vi:"khuấy, đảo", ex:"Add a little sugar and <b>stir</b> well.", tip:"<i>well</i> (kỹ, đều) đứng sau động từ: <i>stir well</i>.", q:"khuấy đều", a:["stir well","stir it well"]},
+ {w:"too", sp:"too", ipa:"/tuː/", pos:"trạng từ", vi:"quá (đến mức khó chịu hoặc không ổn)", ex:"The tomatoes won't be <b>too</b> sour.", tip:"<i>too + tính từ</i> = quá mức, gây khó chịu hoặc khó làm (<i>too sour</i> = chua quá). Khác <i>very</i>: very sour là rất chua nhưng vẫn ăn được.", q:"quá chua", a:["too sour","it is too sour","they are too sour","the tomatoes are too sour"]},
+ {w:"serve", sp:"serve", ipa:"/sɜːv/", pos:"động từ", vi:"dọn món ra, phục vụ", ex:"<b>Serve</b> it hot with rice.", tip:"<i>serve it hot</i>: hot là tính từ chỉ trạng thái của món ăn. <i>with rice</i> = ăn kèm với cơm.", q:"ăn nó khi nóng và với cơm", a:["serve it hot with rice","serve it hot and with rice","serve it while it is hot with rice","serve it when it is hot with rice","serve them hot with rice"]}
 ];
 
 /* Nghe và chép: từng câu */
@@ -91,6 +91,20 @@ var SENT = [
  "Serve it hot with rice.",
  "Thanks for watching, and don't forget to try it at home!"
 ];
+var SENTVI = [
+ "Xin chào mọi người, chào mừng đến với căn bếp của mình!",
+ "Hôm nay mình sẽ chỉ các bạn cách làm món trứng xào cà chua.",
+ "Món này nhanh, rẻ và rất ngon.",
+ "Bạn cần ba quả trứng, hai quả cà chua, một ít muối, một nhúm đường và hai muỗng canh dầu.",
+ "Đầu tiên, rửa cà chua và cắt thành những miếng nhỏ.",
+ "Tiếp theo, đánh trứng trong một cái tô với một nhúm muối.",
+ "Sau đó, làm nóng dầu trong chảo và chiên trứng nhẹ lửa trong một phút.",
+ "Sau đó nữa, lấy trứng ra và chiên cà chua cho đến khi mềm.",
+ "Cuối cùng, cho trứng trở lại, thêm một ít đường và khuấy đều.",
+ "Đây là mẹo nhỏ của mình: nếu bạn thêm một nhúm đường, cà chua sẽ không bị quá chua.",
+ "Dọn món khi còn nóng với cơm.",
+ "Cảm ơn các bạn đã xem, và đừng quên thử làm ở nhà nhé!"
+];
 /* Đọc và ghi âm: 3 đoạn */
 var PARTS = [
  {t:"Đoạn 1: Mở đầu và nguyên liệu", s:[0,1,2,3]},
@@ -101,11 +115,12 @@ var PARTS = [
 /* Danh sách trang */
 var PAGES = [{k:"intro"}];
 VOC.forEach(function(v,i){ PAGES.push({k:"learn", i:i}); PAGES.push({k:"tr", i:i}); });
+PAGES.push({k:"stage2"});
 SENT.forEach(function(s,i){ PAGES.push({k:"dict", i:i}); });
 PAGES.push({k:"recintro"});
 PARTS.forEach(function(p,i){ PAGES.push({k:"rec", i:i}); });
 PAGES.push({k:"submit"});
-var PARTNAME = {intro:"Bắt đầu", learn:"Học từ", tr:"Dịch", dict:"Nghe và chép", recintro:"Ghi âm", rec:"Ghi âm", submit:"Nộp bài"};
+var PARTNAME = {stage2:"Giai đoạn 2", intro:"Bắt đầu", learn:"Học từ", tr:"Dịch", dict:"Nghe và chép", recintro:"Ghi âm", rec:"Ghi âm", submit:"Nộp bài"};
 
 var S = {name:"", p:0, trDone:{}, trFirst:{}, dcDone:{}, dcFirst:{}, sent:{}, submitted:false};
 var BLOBS = {}, RECS = {}, TRIES = {};
@@ -115,7 +130,10 @@ function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 function alertBox(t){ $("mtxt").innerHTML = t; $("modal").classList.remove("hidden"); }
 $("mok").onclick = function(){ $("modal").classList.add("hidden"); };
-function say(t, slow){ try { var u = new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,"")); u.lang = "en-GB"; u.rate = slow ? .55 : .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch(e){} }
+var TIMER = null;
+function stopAll(){ if (TIMER) { clearTimeout(TIMER); TIMER = null; } try { speechSynthesis.cancel(); } catch(e){} try { Array.prototype.forEach.call(document.querySelectorAll("audio"), function(a){ a.pause(); }); } catch(e){} }
+function say(t, slow, queue){ try { var u = new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,"")); u.lang = "en-GB"; u.rate = slow ? .55 : .9; if (!queue) speechSynthesis.cancel(); speechSynthesis.speak(u); } catch(e){} }
+function sayAuto(list){ stopAll(); TIMER = setTimeout(function(){ TIMER = null; list.forEach(function(t,i){ say(t, false, true); }); }, 350); }
 
 /* chuẩn hóa và so sánh */
 var NUM = {"0":"zero","1":"one","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven","8":"eight","9":"nine","10":"ten","11":"eleven","12":"twelve"};
@@ -152,17 +170,27 @@ function diffHTML(r){
 /* điều hướng */
 function curPage(){ return PAGES[S.p]; }
 function canGo(){ var p = curPage(); if (p.k==="tr") return !!S.trDone[p.i]; if (p.k==="dict") return !!S.dcDone[p.i]; if (p.k==="rec") return !!S.sent[p.i]; if (p.k==="intro") return !!($("name") && $("name").value.trim()); return true; }
-function go(d){
+function go(d){ stopAll();
   if (d>0 && !canGo()) { var p = curPage(); alertBox(p.k==="intro" ? "Em hãy nhập tên trước nhé." : p.k==="rec" ? "Em cần ghi âm và bấm Gửi cho cô trước khi sang trang tiếp." : "Em cần làm đúng câu này trước khi sang trang tiếp."); return; }
   var n = S.p + d; if (n<0 || n>=PAGES.length) return; S.p = n; save(); render(); window.scrollTo(0,0);
 }
+document.addEventListener("keydown", function(e){
+  if (e.key !== "Enter" || e.shiftKey || e.isComposing) return;
+  if (!$("modal").classList.contains("hidden")) { e.preventDefault(); $("modal").classList.add("hidden"); return; }
+  var t = e.target, tag = t && t.tagName;
+  if (tag === "BUTTON" || tag === "A" || tag === "AUDIO" || tag === "SELECT") return;
+  if (tag === "TEXTAREA" && !t.disabled) return; /* trang đó tự xử lý Enter để kiểm tra */
+  if (tag === "INPUT" && t.id !== "name") return;
+  e.preventDefault(); go(1);
+});
+document.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest("button"); if (b && b.closest("#main")) setTimeout(function(){ try { b.blur(); } catch(x){} }, 0); });
 $("back").onclick = function(){ go(-1); }; $("next").onclick = function(){ go(1); };
 function head(){
   $("pbar").style.width = Math.round(S.p/(PAGES.length-1)*100)+"%";
   $("ptxt").textContent = "Trang " + (S.p+1) + "/" + PAGES.length; $("part").textContent = PARTNAME[curPage().k];
   $("back").disabled = S.p===0; $("next").style.display = S.p===PAGES.length-1 ? "none" : "";
 }
-function render(){ document.onkeydown = null; head(); var p = curPage(); ({intro:rIntro, learn:rLearn, tr:rTr, dict:rDict, recintro:rRecIntro, rec:rRec, submit:rSubmit})[p.k](p); }
+function render(){ stopAll(); document.onkeydown = null; head(); var p = curPage(); ({intro:rIntro, stage2:rStage2, learn:rLearn, tr:rTr, dict:rDict, recintro:rRecIntro, rec:rRec, submit:rSubmit})[p.k](p); }
 
 /* các trang */
 function rIntro(){
@@ -173,48 +201,57 @@ function rIntro(){
 function rLearn(p){
   var v = VOC[p.i];
   $("main").innerHTML = '<div class="card"><span class="tag">Từ '+(p.i+1)+'/'+VOC.length+' · '+esc(v.pos)+'</span><div class="big">'+esc(v.w)+'</div><div class="ipa">'+esc(v.ipa)+'</div><div class="meaning">'+esc(v.vi)+'</div>'+
-   '<div class="play"><button class="primary" id="p1">🔊 Nghe từ</button><button class="ghost" id="p2">🔊 Nghe câu</button></div><div class="ex">'+v.ex+'</div>'+(v.tip?'<div class="tip">'+v.tip+'</div>':"")+'</div>';
-  $("p1").onclick = function(){ say(v.w.replace(/ sth/g," something").replace(/ \+ khoảng thời gian/,"").replace(/\.\.\./g,"")); }; $("p2").onclick = function(){ say(v.ex); };
+   '<div class="vi">Từ sẽ tự đọc khi mở trang. Nhấn Enter để sang trang tiếp.</div><div class="play"><button class="primary" id="p1">🔊 Nghe từ</button><button class="ghost" id="p2">🔊 Nghe câu</button></div><div class="ex">'+v.ex+'</div>'+(v.tip?'<div class="tip">'+v.tip+'</div>':"")+'</div>';
+  $("p1").onclick = function(){ say(v.sp); }; $("p2").onclick = function(){ say(v.ex); };
+  sayAuto([v.sp, v.ex]);
 }
 function rTr(p){
   var v = VOC[p.i], done = !!S.trDone[p.i];
   $("main").innerHTML = '<div class="card"><span class="tag">Dịch '+(p.i+1)+'/'+VOC.length+'</span><p class="vi">Dịch sang tiếng Anh, dùng từ vừa học: <b>'+esc(v.w)+'</b></p><div class="meaning">“'+esc(v.q)+'”</div><textarea id="ans" autocapitalize="none" spellcheck="false" placeholder="Gõ câu tiếng Anh..."></textarea><div class="play"><button class="primary" id="chk">Kiểm tra</button></div><div id="fb"></div></div>';
   var a = $("ans"); if (!done) a.focus();
-  if (done) { a.value = v.a[0]; a.disabled = true; $("fb").className = "fb ok"; $("fb").textContent = "✅ Đã đúng. Bấm Tiếp để sang trang sau."; $("chk").classList.add("hidden"); return; }
+  if (done) { a.value = v.a[0]; a.readOnly = true; a.focus(); $("fb").className = "fb ok"; $("fb").textContent = "✅ Đã đúng. Bấm Tiếp để sang trang sau."; $("chk").classList.add("hidden"); return; }
   function check(){
     var val = a.value.trim(); if (!val) return;
     var r = best(val, v.a), fb = $("fb");
-    if (r.ok) { S.trDone[p.i] = true; if (S.trFirst[p.i] === undefined) S.trFirst[p.i] = !TRIES["t"+p.i]; save(); fb.className = "fb ok"; fb.innerHTML = "✅ Đúng rồi! <b>"+esc(v.a[0])+"</b>"; say(v.a[0]); a.disabled = true; $("chk").classList.add("hidden"); }
+    if (r.ok) { S.trDone[p.i] = true; if (S.trFirst[p.i] === undefined) S.trFirst[p.i] = !TRIES["t"+p.i]; save(); fb.className = "fb ok"; fb.innerHTML = "✅ Đúng rồi! <b>"+esc(v.a[0])+"</b>"; say(v.a[0]); a.readOnly = true; $("chk").classList.add("hidden"); }
     else { TRIES["t"+p.i] = (TRIES["t"+p.i]||0)+1; if (S.trFirst[p.i] === undefined) S.trFirst[p.i] = false; save(); fb.className = "fb no"; fb.innerHTML = "Chưa đúng, em xem chỗ sai rồi sửa lại nhé." + diffHTML(r); }
   }
-  $("chk").onclick = check; a.onkeydown = function(e){ if (e.key==="Enter" && !e.shiftKey) { e.preventDefault(); check(); } };
+  $("chk").onclick = check; a.onkeydown = function(e){ if (e.key==="Enter" && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); if (S.trDone[p.i]) go(1); else check(); } };
 }
 function rDict(p){
   var s = SENT[p.i], done = !!S.dcDone[p.i];
   $("main").innerHTML = '<div class="card"><span class="tag">Nghe và chép '+(p.i+1)+'/'+SENT.length+'</span><p class="vi">Nghe câu rồi gõ lại. Nhấn Enter để kiểm tra, đúng rồi thì nhấn Enter lần nữa để sang câu tiếp.</p>'+
-   '<div class="play"><button class="primary" id="p1">🔊 Nghe</button><button class="ghost" id="p2">🐢 Nghe chậm</button></div><textarea id="ans" autocapitalize="none" spellcheck="false" placeholder="Gõ câu em nghe được..."></textarea><div id="fb"></div><div class="play"><button class="ghost hidden" id="rev">Xem đáp án</button></div></div>';
+   '<div class="play"><button class="primary" id="p1">🔊 Nghe</button><button class="ghost" id="p2">🐢 Nghe chậm</button></div><textarea id="ans" autocapitalize="none" spellcheck="false" placeholder="Gõ câu em nghe được..."></textarea><div id="fb"></div><div class="play"><button class="ghost" id="vit">🇻🇳 Xem nghĩa tiếng Việt</button><button class="ghost hidden" id="rev">Xem đáp án</button></div><div id="vibox" class="tip hidden">'+esc(SENTVI[p.i])+'</div></div>';
+  $("vit").onclick = function(){ var b = $("vibox"); b.classList.toggle("hidden"); $("vit").textContent = b.classList.contains("hidden") ? "🇻🇳 Xem nghĩa tiếng Việt" : "🇻🇳 Ẩn nghĩa tiếng Việt"; };
   $("p1").onclick = function(){ say(s); }; $("p2").onclick = function(){ say(s, true); };
   var a = $("ans");
-  if (done) { a.value = s; a.disabled = true; $("fb").className = "fb ok"; $("fb").textContent = "✅ Đã đúng. Nhấn Tiếp để sang câu sau."; return; }
-  a.focus(); setTimeout(function(){ say(s); }, 300);
+  if (done) { a.value = s; a.readOnly = true; a.focus(); $("fb").className = "fb ok"; $("fb").textContent = "✅ Đã đúng. Nhấn Tiếp để sang câu sau."; return; }
+  a.focus(); sayAuto([s]);
   function check(){
     var val = a.value.trim(); if (!val) return;
     var r = best(val, [s]), fb = $("fb");
-    if (r.ok) { S.dcDone[p.i] = true; if (S.dcFirst[p.i] === undefined) S.dcFirst[p.i] = !TRIES["d"+p.i]; save(); fb.className = "fb ok"; fb.innerHTML = "✅ Đúng! " + esc(s) + '<div class="vi">Nhấn Enter hoặc nút Tiếp để sang câu sau.</div>'; a.disabled = true; a.dataset.ok = "1"; }
+    if (r.ok) { S.dcDone[p.i] = true; if (S.dcFirst[p.i] === undefined) S.dcFirst[p.i] = !TRIES["d"+p.i]; save(); fb.className = "fb ok"; fb.innerHTML = "✅ Đúng! " + esc(s) + '<div class="vi">Nhấn Enter hoặc nút Tiếp để sang câu sau.</div>'; a.readOnly = true; a.dataset.ok = "1"; }
     else { TRIES["d"+p.i] = (TRIES["d"+p.i]||0)+1; if (S.dcFirst[p.i] === undefined) S.dcFirst[p.i] = false; save(); fb.className = "fb no"; fb.innerHTML = "Chưa đúng, em nghe lại và sửa chỗ sai nhé." + diffHTML(r); if (TRIES["d"+p.i] >= 3) $("rev").classList.remove("hidden"); }
   }
   $("rev").onclick = function(){ alertBox("Đáp án: <b>"+esc(s)+"</b><br>Em gõ lại câu này để nhớ nhé."); S.dcFirst[p.i] = false; save(); };
-  a.onkeydown = function(e){ if (e.key==="Enter" && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); if (S.dcDone[p.i]) go(1); else check(); } };
-  document.onkeydown = function(e){ if (e.key==="Enter" && S.dcDone[p.i] && document.activeElement !== a) go(1); };
+  a.onkeydown = function(e){ if (e.key==="Enter" && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); if (!S.dcDone[p.i]) check(); else go(1); } };
+}
+function rStage2(){
+  var h = '<div class="card"><span class="tag">Giai đoạn 2</span><div class="big">Nghe và chép</div><p>Em đã học xong 10 từ và cấu trúc. Bây giờ em sẽ nghe từng câu trong bài nói của vlogger rồi gõ lại.</p><div class="tip">Nếu em gõ sai, trang chỉ cho em biết chỗ sai (từ gạch đỏ) và chỗ thiếu (dấu ?). Em tự sửa lại, trang sẽ không sửa hộ.</div>'+
+   '<div class="play"><button class="ghost" id="tvi">🇻🇳 Hiện bản dịch tiếng Việt của cả bài</button></div><div id="vilist" class="hidden">';
+  for (var i=0;i<SENT.length;i++) h += '<p>'+(i+1)+'. '+esc(SENTVI[i])+'</p>';
+  h += '</div></div>'; $("main").innerHTML = h;
+  $("tvi").onclick = function(){ var b = $("vilist"); b.classList.toggle("hidden"); $("tvi").textContent = b.classList.contains("hidden") ? "🇻🇳 Hiện bản dịch tiếng Việt của cả bài" : "🇻🇳 Ẩn bản dịch tiếng Việt"; };
 }
 function rRecIntro(){
   $("main").innerHTML = '<div class="card"><span class="tag">Đọc và ghi âm</span><div class="big" style="font-size:1.4rem">Bây giờ em là vlogger!</div><p>Em sẽ đọc bài nói như đang quay vlog nấu ăn, chia thành 3 đoạn. Mỗi đoạn: nghe mẫu, đọc to và ghi âm, nghe lại rồi gửi cho cô.</p><div class="tip"><b>Mẹo vlog:</b> nói chậm, tươi cười, nhấn mạnh các từ nối <i>First, Next, Then, After that, Finally</i>, và nghỉ một chút sau mỗi dấu phẩy.</div></div>';
 }
 function rRec(p){
   var part = PARTS[p.i], txt = part.s.map(function(i){ return SENT[i]; }).join(" ");
-  $("main").innerHTML = '<div class="card"><span class="tag">'+esc(part.t)+'</span><p class="script">'+esc(txt)+'</p><div class="play"><button class="ghost" id="mod">🔊 Nghe mẫu</button></div>'+
+  $("main").innerHTML = '<div class="card"><span class="tag">'+esc(part.t)+'</span><p class="script">'+esc(txt)+'</p><div class="play"><button class="ghost" id="mod">🔊 Nghe mẫu</button><button class="ghost" id="rvi">🇻🇳 Xem nghĩa tiếng Việt</button></div><div id="rvibox" class="tip hidden">'+part.s.map(function(i){ return esc(SENTVI[i]); }).join(" ")+'</div>'+
    '<div class="rec" id="rec"><button class="ghost r" id="rb">🎙 Ghi âm</button><audio controls class="hidden" id="au"></audio><button class="primary hidden" id="snd">📤 Gửi cho cô</button></div><div id="st" class="vi" style="margin-top:8px">'+(S.sent[p.i]?'<span class="done">✅ Đã gửi</span>':'')+'</div></div>';
   $("mod").onclick = function(){ say(txt); };
+  $("rvi").onclick = function(){ var b = $("rvibox"); b.classList.toggle("hidden"); $("rvi").textContent = b.classList.contains("hidden") ? "🇻🇳 Xem nghĩa tiếng Việt" : "🇻🇳 Ẩn nghĩa tiếng Việt"; };
   $("rb").onclick = function(){ toggleRec(p.i); };
   $("snd").onclick = function(){ sendAudio(p.i, txt); };
   if (BLOBS[p.i]) { $("au").src = URL.createObjectURL(BLOBS[p.i]); $("au").classList.remove("hidden"); $("snd").classList.remove("hidden"); }
