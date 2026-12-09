@@ -122,7 +122,7 @@ PARTS.forEach(function(p,i){ PAGES.push({k:"rec", i:i}); });
 PAGES.push({k:"submit"});
 var PARTNAME = {stage2:"Giai đoạn 2", intro:"Bắt đầu", learn:"Học từ", tr:"Dịch", dict:"Nghe và chép", recintro:"Ghi âm", rec:"Ghi âm", submit:"Nộp bài"};
 
-var S = {name:"", p:0, trDone:{}, trFirst:{}, dcDone:{}, dcFirst:{}, sent:{}, submitted:false};
+var S = {name:"", p:0, trDone:{}, trFirst:{}, dcDone:{}, dcFirst:{}, dcRev:{}, sent:{}, submitted:false};
 var BLOBS = {}, RECS = {}, TRIES = {};
 function $(id){ return document.getElementById(id); }
 function load(){ try { var j = JSON.parse(localStorage.getItem(KEY)||"null"); if (j) for (var k in j) S[k] = j[k]; } catch(e){} }
@@ -221,19 +221,19 @@ function rTr(p){
 function rDict(p){
   var s = SENT[p.i], done = !!S.dcDone[p.i];
   $("main").innerHTML = '<div class="card"><span class="tag">Nghe và chép '+(p.i+1)+'/'+SENT.length+'</span><p class="vi">Nghe câu rồi gõ lại. Nhấn Enter để kiểm tra, đúng rồi thì nhấn Enter lần nữa để sang câu tiếp.</p>'+
-   '<div class="play"><button class="primary" id="p1">🔊 Nghe</button><button class="ghost" id="p2">🐢 Nghe chậm</button></div><textarea id="ans" autocapitalize="none" spellcheck="false" placeholder="Gõ câu em nghe được..."></textarea><div id="fb"></div><div class="play"><button class="ghost" id="vit">🇻🇳 Xem nghĩa tiếng Việt</button><button class="ghost hidden" id="rev">Xem đáp án</button></div><div id="vibox" class="tip hidden">'+esc(SENTVI[p.i])+'</div></div>';
+   '<div class="play"><button class="primary" id="p1">🔊 Nghe</button><button class="ghost" id="p2">🐢 Nghe chậm</button></div><textarea id="ans" autocapitalize="none" spellcheck="false" placeholder="Gõ câu em nghe được..."></textarea><div id="fb"></div><div class="play"><button class="ghost" id="vit">🇻🇳 Xem nghĩa tiếng Việt</button><button class="ghost hidden" id="rev">Xem đáp án và sang câu khác</button></div><div id="vibox" class="tip hidden">'+esc(SENTVI[p.i])+'</div></div>';
   $("vit").onclick = function(){ var b = $("vibox"); b.classList.toggle("hidden"); $("vit").textContent = b.classList.contains("hidden") ? "🇻🇳 Xem nghĩa tiếng Việt" : "🇻🇳 Ẩn nghĩa tiếng Việt"; };
   $("p1").onclick = function(){ say(s); }; $("p2").onclick = function(){ say(s, true); };
   var a = $("ans");
-  if (done) { a.value = s; a.readOnly = true; a.focus(); $("fb").className = "fb ok"; $("fb").textContent = "✅ Đã đúng. Nhấn Tiếp để sang câu sau."; return; }
+  if (done) { a.value = s; a.readOnly = true; a.focus(); if (S.dcRev[p.i]) { $("fb").className = "fb no"; $("fb").innerHTML = "Đáp án: <b>"+esc(s)+"</b><div class=\"vi\">Em đã xem đáp án câu này. Nhấn Enter hoặc nút Tiếp để sang câu sau.</div>"; } else { $("fb").className = "fb ok"; $("fb").textContent = "✅ Đã đúng. Nhấn Tiếp để sang câu sau."; } return; }
   a.focus(); sayAuto([s]);
   function check(){
     var val = a.value.trim(); if (!val) return;
     var r = best(val, [s]), fb = $("fb");
     if (r.ok) { S.dcDone[p.i] = true; if (S.dcFirst[p.i] === undefined) S.dcFirst[p.i] = !TRIES["d"+p.i]; save(); fb.className = "fb ok"; fb.innerHTML = "✅ Đúng! " + esc(s) + '<div class="vi">Nhấn Enter hoặc nút Tiếp để sang câu sau.</div>'; a.readOnly = true; a.dataset.ok = "1"; }
-    else { TRIES["d"+p.i] = (TRIES["d"+p.i]||0)+1; if (S.dcFirst[p.i] === undefined) S.dcFirst[p.i] = false; save(); fb.className = "fb no"; fb.innerHTML = "Chưa đúng, em nghe lại và sửa chỗ sai nhé." + diffHTML(r); if (TRIES["d"+p.i] >= 3) $("rev").classList.remove("hidden"); }
+    else { TRIES["d"+p.i] = (TRIES["d"+p.i]||0)+1; if (S.dcFirst[p.i] === undefined) S.dcFirst[p.i] = false; save(); fb.className = "fb no"; fb.innerHTML = "Chưa đúng, em nghe lại và sửa chỗ sai nhé." + diffHTML(r); if (TRIES["d"+p.i] >= 2) $("rev").classList.remove("hidden"); }
   }
-  $("rev").onclick = function(){ alertBox("Đáp án: <b>"+esc(s)+"</b><br>Em gõ lại câu này để nhớ nhé."); S.dcFirst[p.i] = false; save(); };
+  $("rev").onclick = function(){ S.dcDone[p.i] = true; S.dcFirst[p.i] = false; S.dcRev[p.i] = true; save(); $("fb").className = "fb no"; $("fb").innerHTML = "Đáp án: <b>"+esc(s)+"</b><div class=\"vi\">Em nghe lại và đọc theo câu này. Nhấn Enter hoặc nút Tiếp để sang câu sau.</div>"; a.readOnly = true; $("rev").classList.add("hidden"); say(s); };
   a.onkeydown = function(e){ if (e.key==="Enter" && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); if (!S.dcDone[p.i]) check(); else go(1); } };
 }
 function rStage2(){
@@ -288,7 +288,7 @@ function rSubmit(){
     var b = $("sub"); b.disabled = true; b.textContent = "Đang gửi...";
     var details = [];
     VOC.forEach(function(v,i){ if (!S.trFirst[i]) details.push({part:"Dịch", question:v.q, answer:"sai ngay lần đầu", correct:v.a[0], result:"cần ôn"}); });
-    SENT.forEach(function(s,i){ if (!S.dcFirst[i]) details.push({part:"Nghe và chép", question:"Câu "+(i+1), answer:"sai ngay lần đầu", correct:s, result:"cần ôn"}); });
+    SENT.forEach(function(s,i){ if (!S.dcFirst[i]) details.push({part:"Nghe và chép", question:"Câu "+(i+1), answer:(S.dcRev[i] ? "đã xem đáp án" : "sai ngay lần đầu"), correct:s, result:(S.dcRev[i] ? "xem đáp án, cần ôn" : "cần ôn")}); });
     details.push({part:"Tổng kết", question:"Số câu đúng ngay lần đầu", answer:"Dịch "+cnt(S.trFirst)+"/"+VOC.length+" · Chép "+cnt(S.dcFirst)+"/"+SENT.length, correct:"", result:""});
     post({type:"submit", name:S.name.trim(), lesson:LESSON, summary:{vocab:"Dịch "+cnt(S.trFirst)+"/"+VOC.length, gram:"", ctx:"Nghe chép "+cnt(S.dcFirst)+"/"+SENT.length, rec:"Đã gửi 3 bản ghi âm", para:"", feedback:""}, details:details})
      .then(function(){ S.submitted = true; save(); b.textContent = "Đã nộp ✅"; alertBox("Em đã nộp bài thành công! Cô sẽ nghe và nhận xét."); })
